@@ -1,0 +1,3354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Retail Analytics Dashboard | Data-Driven Business Intelligence</title>
+    
+    <!-- Modern CSS Framework & Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Executive Color Palette */
+        :root {
+            --executive-navy: #0F172A;
+            --executive-blue: #1E40AF;
+            --executive-gray: #475569;
+            --executive-light: #F8FAFC;
+            --executive-accent: #0EA5E9;
+            --executive-success: #059669;
+            --executive-warning: #D97706;
+            --executive-gold: #B45309;
+            --executive-silver: #64748B;
+            --boardroom-bg: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            --premium-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --subtle-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --executive-radius: 12px;
+            --premium-radius: 20px;
+        }
+        
+        /* Typography System */
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-feature-settings: 'kern' 1, 'liga' 1;
+            line-height: 1.6;
+            color: var(--executive-gray);
+        }
+        
+        .executive-heading {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            color: var(--executive-navy);
+            letter-spacing: -0.025em;
+        }
+        
+        .premium-text {
+            font-weight: 500;
+            color: var(--executive-gray);
+        }
+        
+        /* Professional Gradients */
+        .gradient-bg { 
+            background: var(--boardroom-bg);
+            position: relative;
+        }
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            pointer-events: none;
+        }
+        
+        /* Executive Card System */
+        .executive-card {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: var(--premium-radius);
+            box-shadow: var(--subtle-shadow);
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .executive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--executive-blue), var(--executive-accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .executive-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--premium-shadow);
+            border-color: rgba(30, 64, 175, 0.2);
+        }
+        
+        .executive-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        /* Metric Cards for C-Suite */
+        .metric-card { 
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.95) 100%);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            border-radius: var(--premium-radius);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.1) 0%, transparent 70%);
+            transform: translate(30px, -30px);
+        }
+        
+        .chart-container { 
+            background: rgba(255,255,255,0.98); 
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            border-radius: var(--premium-radius);
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        /* Navigation Enhancement */
+        .nav-item { 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .nav-item:hover::before { left: 100%; }
+        .nav-item:hover { 
+            background-color: rgba(255,255,255,0.15);
+            transform: translateY(-1px);
+        }
+        
+        /* Professional Spacing */
+        .section-divider { 
+            height: 1px; 
+            background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.8), transparent);
+            margin: 3rem 0;
+        }
+        
+        /* Executive Badges */
+        .insight-badge { 
+            background: linear-gradient(135deg, var(--executive-accent), var(--executive-blue));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .recommendation-badge { 
+            background: linear-gradient(135deg, var(--executive-success), #10B981);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .risk-badge { 
+            background: linear-gradient(135deg, var(--executive-warning), #F59E0B);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Sticky Navigation */
+        .sticky-nav { 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Interactive Elements */
+        .interactive-element { 
+            cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .interactive-element:hover { 
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+        
+        /* Smooth Scrolling */
+        .data-story { 
+            scroll-behavior: smooth;
+        }
+        
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --executive-light: #1E293B;
+                --executive-gray: #94A3B8;
+                --executive-navy: #F8FAFC;
+            }
+            
+            body {
+                background-color: var(--executive-navy);
+                color: var(--executive-gray);
+            }
+            
+            .executive-card {
+                background: rgba(30, 41, 59, 0.95);
+                border-color: rgba(71, 85, 105, 0.3);
+            }
+        }
+        
+        /* Executive Visual Storytelling */
+        .story-arc-indicator {
+            position: fixed;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            border-radius: 24px;
+            padding: 24px 12px;
+            box-shadow: var(--premium-shadow);
+            backdrop-filter: blur(24px);
+            transition: all 0.3s ease;
+        }
+        
+        .story-arc-indicator:hover {
+            transform: translateY(-50%) translateX(4px);
+            box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.3);
+        }
+        .story-step {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(226, 232, 240, 0.8);
+            margin: 16px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .story-step:hover {
+            transform: scale(1.2);
+            background: rgba(30, 64, 175, 0.3);
+        }
+        
+        .story-step.active {
+            background: var(--executive-blue);
+            transform: scale(1.6);
+            box-shadow: 0 0 24px rgba(30, 64, 175, 0.4), 0 0 48px rgba(30, 64, 175, 0.2);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .story-step.completed {
+            background: var(--executive-success);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .story-step.completed::before {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 8px;
+            font-weight: bold;
+        }
+        .story-step::after {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 240px;
+            padding: 12px 20px;
+            background: var(--executive-navy);
+            color: white;
+            border-radius: var(--executive-radius);
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            box-shadow: var(--premium-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .story-step:hover::after { 
+            opacity: 1;
+            transform: translateY(-50%) translateX(8px);
+        }
+        
+        .story-step[data-step="problem"]::after { content: "Executive Challenge: Customer Intelligence"; }
+        .story-step[data-step="exploration"]::after { content: "Data Discovery: Market Analysis"; }
+        .story-step[data-step="insights"]::after { content: "Strategic Insights: Growth Opportunities"; }
+        .story-step[data-step="strategy"]::after { content: "Action Plan: Revenue Optimization"; }
+        
+        .story-card {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: var(--premium-radius);
+            padding: 32px;
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(24px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--executive-blue), var(--executive-accent), var(--executive-success));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .story-card.highlight {
+            border-color: rgba(30, 64, 175, 0.2);
+            transform: translateY(-8px);
+            box-shadow: var(--premium-shadow);
+        }
+        
+        .story-card.highlight::before {
+            transform: scaleX(1);
+        }
+        
+        .story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(30, 64, 175, 0.12);
+        }
+        
+        .aha-moment {
+            position: relative;
+            background: linear-gradient(135deg, rgba(254, 243, 199, 0.95) 0%, rgba(253, 230, 138, 0.95) 100%);
+            border: 2px solid var(--executive-gold);
+            border-radius: var(--premium-radius);
+            padding: 28px;
+            margin: 24px 0;
+            animation: executive-glow 3s infinite;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        .aha-moment::before {
+            content: '💡';
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--executive-gold);
+            padding: 10px 14px;
+            border-radius: 50%;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3);
+        }
+        @keyframes executive-glow {
+            0%, 100% { 
+                box-shadow: var(--subtle-shadow), 0 0 24px rgba(180, 83, 9, 0.2);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 8px 32px rgba(180, 83, 9, 0.3), 0 0 48px rgba(180, 83, 9, 0.4);
+                transform: scale(1.01);
+            }
+        }
+        
+        .narrative-transition {
+            text-align: center;
+            padding: 48px 32px;
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.95) 0%, rgba(226, 232, 240, 0.95) 100%);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            border-radius: var(--premium-radius);
+            margin: 40px 0;
+            position: relative;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        .narrative-transition::before {
+            content: '⬇';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--executive-blue);
+            color: white;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: executive-bounce 2.5s infinite;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+        @keyframes executive-bounce {
+            0%, 20%, 50%, 80%, 100% { 
+                transform: translateX(-50%) translateY(0);
+                box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+            }
+            40% { 
+                transform: translateX(-50%) translateY(-12px);
+                box-shadow: 0 8px 20px rgba(30, 64, 175, 0.4);
+            }
+            60% { 
+                transform: translateX(-50%) translateY(-6px);
+                box-shadow: 0 6px 16px rgba(30, 64, 175, 0.35);
+            }
+        }
+        
+        .metaphor-visual {
+            background: linear-gradient(135deg, rgba(224, 231, 255, 0.95) 0%, rgba(199, 210, 254, 0.95) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: var(--premium-radius);
+            padding: 28px;
+            margin: 24px 0;
+            border-left: 4px solid var(--executive-blue);
+            position: relative;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        .metaphor-visual::before {
+            content: '🎯';
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 28px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(15, 23, 42, 0.1);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .progress-fill-story {
+            height: 100%;
+            background: linear-gradient(90deg, var(--executive-blue), var(--executive-accent), var(--executive-success));
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(30, 64, 175, 0.4);
+        }
+        
+        .comparison-visual {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 28px;
+            align-items: center;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(254, 247, 255, 0.95) 0%, rgba(243, 232, 255, 0.95) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: var(--premium-radius);
+            margin: 24px 0;
+            backdrop-filter: blur(16px);
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        .comparison-vs {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .impact-metric {
+            text-align: center;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(220, 252, 231, 0.95) 0%, rgba(187, 247, 208, 0.95) 100%);
+            border-radius: var(--premium-radius);
+            border: 2px solid var(--executive-success);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(16px);
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        .impact-metric::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: executive-shine 4s infinite;
+        }
+        @keyframes executive-shine {
+            0% { 
+                left: -100%;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% { 
+                left: 100%;
+                opacity: 0;
+            }
+        }
+        
+        .chapter-header {
+            text-align: center;
+            padding: 80px 0 48px;
+            position: relative;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--executive-blue), var(--executive-accent));
+            color: white;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 24px;
+            box-shadow: var(--premium-shadow);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Executive Animation System */
+        .fade-in { 
+            animation: executiveFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes executiveFadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px);
+                filter: blur(2px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+        
+        .slide-in-left { 
+            animation: executiveSlideLeft 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes executiveSlideLeft {
+            from { 
+                opacity: 0; 
+                transform: translateX(-60px);
+                filter: blur(1px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+        
+        .slide-in-right { 
+            animation: executiveSlideRight 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes executiveSlideRight {
+            from { 
+                opacity: 0; 
+                transform: translateX(60px);
+                filter: blur(1px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+        
+        .pulse { 
+            animation: executivePulse 3s infinite;
+        }
+        @keyframes executivePulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: var(--subtle-shadow);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: var(--premium-shadow);
+            }
+        }
+        
+        .bounce-in { 
+            animation: executiveBounceIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes executiveBounceIn {
+            0% { 
+                opacity: 0;
+                transform: scale(0.3) translateY(100px);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05) translateY(-10px);
+            }
+            70% {
+                transform: scale(0.98) translateY(2px);
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        /* Staggered Animation */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        /* Executive Tab System */
+        .tab-container { 
+            position: relative;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: var(--premium-radius);
+            overflow: hidden;
+            box-shadow: var(--subtle-shadow);
+        }
+        
+        .tab-buttons { 
+            display: flex; 
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+            margin-bottom: 0;
+            background: rgba(248, 250, 252, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab-button {
+            padding: 16px 32px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--executive-silver);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border-bottom: 3px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .tab-button::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--executive-blue), var(--executive-accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .tab-button.active {
+            color: var(--executive-blue);
+            background: rgba(30, 64, 175, 0.04);
+        }
+        
+        .tab-button.active::before {
+            transform: scaleX(1);
+        }
+        
+        .tab-button:hover {
+            color: var(--executive-blue);
+            background: rgba(30, 64, 175, 0.06);
+            transform: translateY(-1px);
+        }
+        
+        .tab-content { 
+            display: none;
+            padding: 32px;
+        }
+        
+        .tab-content.active { 
+            display: block; 
+            animation: executiveFadeIn 0.6s;
+        }
+        
+        /* Executive Loading System */
+        .loading-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(226, 232, 240, 0.3);
+            border-top: 3px solid var(--executive-blue);
+            border-radius: 50%;
+            animation: executiveSpin 1.2s linear infinite;
+            filter: drop-shadow(0 2px 4px rgba(30, 64, 175, 0.2));
+        }
+        
+        @keyframes executiveSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-skeleton {
+            background: linear-gradient(90deg, rgba(226, 232, 240, 0.3) 25%, rgba(248, 250, 252, 0.5) 50%, rgba(226, 232, 240, 0.3) 75%);
+            background-size: 200% 100%;
+            animation: executiveSkeleton 1.5s infinite;
+            border-radius: 8px;
+        }
+        
+        @keyframes executiveSkeleton {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Executive Tooltip System */
+        .tooltip {
+            position: absolute;
+            background: var(--executive-navy);
+            color: white;
+            padding: 12px 16px;
+            border-radius: var(--executive-radius);
+            font-size: 13px;
+            font-weight: 500;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            box-shadow: var(--premium-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            transform: translateY(8px);
+        }
+        
+        .tooltip.show { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -6px;
+            border-width: 6px;
+            border-style: solid;
+            border-color: var(--executive-navy) transparent transparent transparent;
+        }
+        
+        /* Executive Chart System */
+        .chart-iframe {
+            width: 100%;
+            height: 520px;
+            border: none;
+            border-radius: var(--premium-radius);
+            box-shadow: var(--subtle-shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.98);
+            overflow: hidden;
+        }
+        
+        .chart-iframe:hover {
+            box-shadow: var(--premium-shadow);
+            transform: translateY(-4px);
+        }
+        
+        .chart-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--executive-blue), var(--executive-accent));
+            z-index: 1;
+        }
+        
+        /* Executive Filter System */
+        .filter-container {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            padding: 24px;
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: var(--premium-radius);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-select {
+            padding: 12px 20px;
+            border: 2px solid rgba(226, 232, 240, 0.8);
+            border-radius: var(--executive-radius);
+            background: rgba(255, 255, 255, 0.98);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--executive-gray);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(5px);
+            min-width: 160px;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--executive-blue);
+            box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .filter-select:hover {
+            border-color: rgba(30, 64, 175, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        /* Executive Export System */
+        .export-button {
+            background: linear-gradient(135deg, var(--executive-blue) 0%, var(--executive-accent) 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: var(--executive-radius);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--subtle-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .export-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .export-button:hover::before {
+            left: 100%;
+        }
+        
+        .export-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(30, 64, 175, 0.3);
+        }
+        
+        .export-button:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Executive Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .story-arc-indicator {
+                display: none;
+            }
+            
+            .executive-card {
+                margin: 16px 0;
+            }
+            
+            .chapter-header {
+                padding: 60px 0 32px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --premium-radius: 16px;
+                --executive-radius: 10px;
+            }
+            
+            .tab-buttons { 
+                flex-wrap: wrap;
+                padding: 8px;
+            }
+            
+            .tab-button { 
+                flex: 1; 
+                min-width: 140px; 
+                text-align: center;
+                padding: 12px 16px;
+                font-size: 12px;
+            }
+            
+            .filter-container { 
+                flex-direction: column;
+                padding: 20px;
+                gap: 12px;
+            }
+            
+            .filter-select {
+                min-width: 100%;
+            }
+            
+            .chart-iframe { 
+                height: 420px;
+            }
+            
+            .story-card {
+                padding: 24px;
+                margin: 16px 0;
+            }
+            
+            .metric-card {
+                padding: 1.5rem;
+            }
+            
+            .chapter-number {
+                width: 48px;
+                height: 48px;
+                font-size: 18px;
+            }
+            
+            .executive-heading {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            
+            .comparison-visual {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .comparison-vs {
+                order: -1;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chapter-header {
+                padding: 40px 0 24px;
+            }
+            
+            .story-card {
+                padding: 20px;
+            }
+            
+            .narrative-transition {
+                padding: 32px 20px;
+            }
+            
+            .export-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Executive Scrollbar */
+        ::-webkit-scrollbar { 
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track { 
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(180deg, var(--executive-blue), var(--executive-accent));
+            border-radius: 6px;
+            border: 2px solid rgba(248, 250, 252, 0.8);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover { 
+            background: linear-gradient(180deg, #1E40AF, #0EA5E9);
+        }
+        
+        /* Accessibility Enhancements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Focus Management */
+        .focus-visible:focus {
+            outline: 2px solid var(--executive-blue);
+            outline-offset: 2px;
+        }
+        
+        /* High Contrast Support */
+        @media (prefers-contrast: high) {
+            :root {
+                --executive-navy: #000000;
+                --executive-blue: #0000FF;
+                --executive-gray: #000000;
+            }
+            
+            .executive-card {
+                border: 2px solid #000000;
+            }
+        }
+        
+        /* Print Optimization */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .gradient-bg {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .story-arc-indicator,
+            .progress-indicator,
+            .export-button {
+                display: none !important;
+            }
+            
+            .executive-card {
+                border: 1px solid #000000;
+                box-shadow: none;
+                break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            
+            .chart-iframe {
+                height: 400px;
+                border: 1px solid #000000;
+            }
+            
+            .chapter-header {
+                page-break-before: always;
+            }
+            
+            .tab-content {
+                display: block !important;
+            }
+            
+            .tab-buttons {
+                display: none;
+            }
+        }
+        
+        /* Executive Progress System */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(226, 232, 240, 0.8);
+            border-radius: 3px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--executive-blue), var(--executive-accent), var(--executive-success));
+            background-size: 300% 100%;
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: executiveProgressShine 3s infinite;
+            border-radius: 3px;
+        }
+        
+        @keyframes executiveProgressShine {
+            0% { background-position: -300% 0; }
+            100% { background-position: 300% 0; }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 data-story">
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav gradient-bg shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-white font-bold text-xl executive-heading">
+                    <i class="fas fa-chart-line mr-3 text-2xl"></i>
+                    <span class="bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent">Executive Analytics Dashboard</span>
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <a href="#overview" class="nav-item px-4 py-2 rounded-lg text-white text-sm font-medium">Overview</a>
+                    <a href="#metrics" class="nav-item px-4 py-2 rounded-lg text-white text-sm font-medium">Key Metrics</a>
+                    <a href="#customers" class="nav-item px-4 py-2 rounded-lg text-white text-sm font-medium">Customers</a>
+                    <a href="#products" class="nav-item px-4 py-2 rounded-lg text-white text-sm font-medium">Products</a>
+                    <a href="#geography" class="nav-item px-4 py-2 rounded-lg text-white text-sm font-medium">Geography</a>
+                    <a href="#cohorts" class="nav-item px-4 py-2 rounded-lg text-white text-sm font-medium">Cohorts</a>
+                    <a href="#recommendations" class="nav-item px-4 py-2 rounded-lg text-white text-sm font-medium">Strategy</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-white">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Story Progress Indicator -->
+    <div class="progress-indicator">
+        <div class="progress-fill-story" id="storyProgress"></div>
+    </div>
+    
+    <!-- Story Navigation -->
+    <div class="story-arc-indicator" id="storyArc">
+        <div class="story-step active" data-step="problem" onclick="scrollToSection('overview')"></div>
+        <div class="story-step" data-step="exploration" onclick="scrollToSection('metrics')"></div>
+        <div class="story-step" data-step="insights" onclick="scrollToSection('insights-reveal')"></div>
+        <div class="story-step" data-step="strategy" onclick="scrollToSection('recommendations')"></div>
+    </div>
+
+    <!-- Chapter 1: The Challenge -->
+    <section id="overview" class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="chapter-header">
+                <div class="chapter-number">1</div>
+                <h1 class="text-5xl font-bold mb-6">The Challenge: Unlocking Hidden Growth</h1>
+                <p class="text-xl mb-8 max-w-3xl mx-auto opacity-90">
+                    Every successful business faces a pivotal question: "How do we understand our customers deeply enough to drive sustainable growth?" 
+                    Our journey through 2 years of retail data reveals not just numbers, but the story of human behavior and untapped potential.
+                </p>
+            </div>
+            
+            <!-- Problem Statement Story Card -->
+            <div class="story-card highlight mb-8">
+                <div class="flex items-start gap-4">
+                    <div class="text-6xl">🤔</div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">The Business Puzzle</h3>
+                        <p class="text-lg opacity-90 mb-4">
+                            Imagine a thriving business generating £13.8M in revenue, serving thousands of customers across 37 countries. 
+                            Success? Absolutely. But beneath this success lie critical questions that could unlock millions more:
+                        </p>
+                        <ul class="text-base opacity-80 space-y-2">
+                            <li>• Why do 95% of our sales come from just one market?</li>
+                            <li>• What makes some customers spend £500K+ while others barely reach £10?</li>
+                            <li>• How can we turn our 45% retention rate into a competitive advantage?</li>
+                            <li>• Which untapped markets represent our next growth frontier?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+                <!-- Key Metrics with Storytelling Context -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-12">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 text-center card-hover" data-tooltip="Our revenue represents the collective purchasing decisions of thousands of customers">
+                        <div class="text-4xl mb-2">💰</div>
+                        <div class="text-3xl font-bold">£13.8M+</div>
+                        <div class="text-sm opacity-80">Total Revenue</div>
+                        <div class="text-xs opacity-60 mt-2">Every pound tells a story</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 text-center card-hover" data-tooltip="Each customer represents unique preferences, behaviors, and potential">
+                        <div class="text-4xl mb-2">👥</div>
+                        <div class="text-3xl font-bold">5,410</div>
+                        <div class="text-sm opacity-80">Active Customers</div>
+                        <div class="text-xs opacity-60 mt-2">Individual journeys</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 text-center card-hover" data-tooltip="Nearly half our customers return - what keeps them coming back?">
+                        <div class="text-4xl mb-2">❤️</div>
+                        <div class="text-3xl font-bold">45%</div>
+                        <div class="text-sm opacity-80">Retention Rate</div>
+                        <div class="text-xs opacity-60 mt-2">Loyalty foundation</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 text-center card-hover" data-tooltip="Global reach with untapped potential in 36 markets beyond the UK">
+                        <div class="text-4xl mb-2">🌍</div>
+                        <div class="text-3xl font-bold">37+</div>
+                        <div class="text-sm opacity-80">Countries Served</div>
+                        <div class="text-sm font-semibold text-gray-600 uppercase tracking-wider">Countries</div>
+                        <div class="text-xs text-gray-500 mt-3 premium-text">Global Footprint</div>
+                    </div>
+                </div>
+                
+                <!-- Executive Transition -->
+                <div class="narrative-transition mt-20 fade-in">
+                    <h3 class="executive-heading text-3xl font-bold mb-6 text-gray-800">Beyond the Numbers: Strategic Intelligence</h3>
+                    <p class="text-lg premium-text leading-relaxed">While these metrics demonstrate strong performance, the real value lies in understanding the underlying patterns that drive sustainable growth. 
+                    Our comprehensive analysis reveals strategic opportunities that could transform market position and accelerate revenue expansion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Summary -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Executive Summary</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Our analysis reveals a thriving UK-centric business with massive untapped global potential and clear pathways to £20M+ revenue
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Key Achievements -->
+                <div class="chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                        <i class="fas fa-trophy text-yellow-500 mr-2"></i>Key Achievements
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-green-50 rounded-lg">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">Market Leadership</div>
+                                <div class="text-sm text-gray-600">Dominated UK market with £13.8M revenue (95%+ of total sales)</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-blue-50 rounded-lg">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">Customer Loyalty</div>
+                                <div class="text-sm text-gray-600">Achieved stable 45% retention rate among core customers</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-purple-50 rounded-lg">
+                            <div class="w-2 h-2 bg-purple-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">Product Success</div>
+                                <div class="text-sm text-gray-600">World War II Gliders became breakout bestseller with 107K units sold</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-indigo-50 rounded-lg">
+                            <div class="w-2 h-2 bg-indigo-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">Operational Recovery</div>
+                                <div class="text-sm text-gray-600">Successfully recovered from Q4 2010 performance issues</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Critical Opportunities -->
+                <div class="chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                        <i class="fas fa-rocket text-blue-500 mr-2"></i>Critical Opportunities
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-orange-50 rounded-lg">
+                            <div class="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">Geographic Expansion</div>
+                                <div class="text-sm text-gray-600">23x revenue gap between UK and next market signals massive untapped potential</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-green-50 rounded-lg">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">Customer Lifecycle Optimization</div>
+                                <div class="text-sm text-gray-600">52.99% best-in-class onboarding success demonstrates scalable processes</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-pink-50 rounded-lg">
+                            <div class="w-2 h-2 bg-pink-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">Product Portfolio Enhancement</div>
+                                <div class="text-sm text-gray-600">High-performing collectibles category ready for expansion</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-yellow-50 rounded-lg">
+                            <div class="w-2 h-2 bg-yellow-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-gray-900">ROI Potential</div>
+                                <div class="text-sm text-gray-600">£675K investment could generate £3.5M+ annual revenue impact</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 2: The Discovery -->
+    <section id="metrics" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="chapter-header">
+                <div class="chapter-number">2</div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">The Discovery: Data Reveals Its Secrets</h2>
+                <p class="text-lg text-gray-600 mb-8">Like archaeologists uncovering ancient treasures, we dig into our data to reveal patterns 
+                that have been hiding in plain sight. Each metric is a clue, each trend a revelation.</p>
+            </div>
+            
+            <!-- Data Exploration Metaphor -->
+            <div class="metaphor-visual mb-12">
+                <h3 class="text-xl font-bold mb-3">Think of Data as a Living Ecosystem</h3>
+                <p class="text-gray-700 mb-4">
+                    Our business data isn't just numbers in spreadsheets—it's a thriving ecosystem where customer behaviors, 
+                    product performance, and market dynamics interact like species in a forest. Understanding these relationships 
+                    reveals opportunities that isolated metrics cannot.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="text-center p-3 bg-white rounded-lg">
+                        <div class="text-2xl mb-2">🌱</div>
+                        <div class="font-medium">Customer Seeds</div>
+                        <div class="text-gray-600">First purchases that grow into loyalty</div>
+                    </div>
+                    <div class="text-center p-3 bg-white rounded-lg">
+                        <div class="text-2xl mb-2">🌳</div>
+                        <div class="font-medium">Product Trees</div>
+                        <div class="text-gray-600">Bestsellers providing sustainable revenue</div>
+                    </div>
+                    <div class="text-center p-3 bg-white rounded-lg">
+                        <div class="text-2xl mb-2">🍃</div>
+                        <div class="font-medium">Market Branches</div>
+                        <div class="text-gray-600">Geographic expansion opportunities</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story-Driven Performance Cards -->
+            <div class="story-card mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-3">
+                    <span class="text-3xl">🔍</span>
+                    What the Numbers Tell Us
+                </h3>
+                <p class="text-gray-700 mb-6">
+                    Each metric below represents thousands of customer decisions, product preferences, and market opportunities. 
+                    Together, they paint a picture of a business with incredible strengths and exciting potential.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="metric-card rounded-xl p-6 text-white card-hover" data-tooltip="This revenue represents 2 years of customer relationships and purchasing decisions">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Total Revenue Story</p>
+                            <p class="text-3xl font-bold">£13.8M</p>
+                            <p class="text-xs opacity-70">Foundation for Growth</p>
+                        </div>
+                        <div class="text-4xl opacity-60">📈</div>
+                    </div>
+                    <div class="mt-3 text-xs opacity-80">
+                        <div class="bg-white bg-opacity-20 rounded p-2">
+                            "Every transaction is a customer saying 'I trust you'"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-6 text-white card-hover" data-tooltip="5,410 unique individuals, each with their own preferences and purchasing patterns">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Customer Community</p>
+                            <p class="text-3xl font-bold">5,410</p>
+                            <p class="text-xs opacity-70">Diverse Global Family</p>
+                        </div>
+                        <div class="text-4xl opacity-60">👥</div>
+                    </div>
+                    <div class="mt-3 text-xs opacity-80">
+                        <div class="bg-white bg-opacity-20 rounded p-2">
+                            "From single purchases to £500K+ relationships"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-xl p-6 text-white card-hover" data-tooltip="45% of customers return - that's trust and satisfaction you can build on">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Loyalty Foundation</p>
+                            <p class="text-3xl font-bold">45%</p>
+                            <p class="text-xs opacity-70">Strong Retention Rate</p>
+                        </div>
+                        <div class="text-4xl opacity-60">❤️</div>
+                    </div>
+                    <div class="mt-3 text-xs opacity-80">
+                        <div class="bg-white bg-opacity-20 rounded p-2">
+                            "Nearly half choose to return - that's remarkable"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl p-6 text-white card-hover" data-tooltip="107,000 units of WWII Gliders sold - a product that captured hearts and minds">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Breakout Success</p>
+                            <p class="text-3xl font-bold">107K</p>
+                            <p class="text-xs opacity-70">WWII Gliders Phenomenon</p>
+                        </div>
+                        <div class="text-4xl opacity-60">🏆</div>
+                    </div>
+                    <div class="mt-3 text-xs opacity-80">
+                        <div class="bg-white bg-opacity-20 rounded p-2">
+                            "Sometimes magic happens - we found our bestseller"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- First Aha Moment -->
+            <div class="aha-moment mb-12">
+                <h3 class="text-xl font-bold mb-3 ml-6">Aha Moment #1: The UK Dominance Paradox</h3>
+                <p class="text-gray-700 mb-4">
+                    Here's what stopped us in our tracks: <strong>95% of our £13.8M revenue comes from just one country</strong> - the UK. 
+                    This isn't just a statistic; it's both our greatest strength and our biggest opportunity. 
+                    Imagine what happens when we crack the code in other markets!
+                </p>
+                <div class="comparison-visual">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-600">£13.1M</div>
+                        <div class="text-sm text-gray-600">UK Revenue</div>
+                    </div>
+                    <div class="comparison-vs">VS</div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-orange-600">£700K</div>
+                        <div class="text-sm text-gray-600">Rest of World Combined</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Charts Section -->
+            <div class="chart-container rounded-xl p-8 border bg-white">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold flex items-center gap-3">
+                        <span class="text-3xl">🔬</span>
+                        <div>
+                            <div>Interactive Data Laboratory</div>
+                            <div class="text-sm font-normal text-gray-600">Where patterns become insights and insights become strategy</div>
+                        </div>
+                    </h3>
+                    <div class="flex gap-3">
+                        <button class="export-button" onclick="exportReport()">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                        <button class="filter-select" onclick="toggleFullscreen()">
+                            <i class="fas fa-expand"></i> Fullscreen
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filter Controls -->
+                <div class="filter-container">
+                    <select class="filter-select" id="timeFilter" onchange="filterCharts()">
+                        <option value="all">All Time Periods</option>
+                        <option value="quarterly">Quarterly View</option>
+                        <option value="monthly">Monthly View</option>
+                    </select>
+                    <select class="filter-select" id="metricFilter" onchange="filterCharts()">
+                        <option value="revenue">Revenue Focus</option>
+                        <option value="customers">Customer Focus</option>
+                        <option value="products">Product Focus</option>
+                        <option value="geography">Geographic Focus</option>
+                    </select>
+                    <select class="filter-select" id="regionFilter" onchange="filterCharts()">
+                        <option value="all">All Regions</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="europe">Europe</option>
+                        <option value="other">Other Markets</option>
+                    </select>
+                </div>
+                
+                <!-- Tab Navigation -->
+                <div class="tab-container">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" onclick="switchTab('sales')">
+                            <i class="fas fa-chart-line mr-2"></i>Sales Trends
+                        </button>
+                        <button class="tab-button" onclick="switchTab('customers')">
+                            <i class="fas fa-users mr-2"></i>Customer Analytics
+                        </button>
+                        <button class="tab-button" onclick="switchTab('products')">
+                            <i class="fas fa-box mr-2"></i>Product Performance
+                        </button>
+                        <button class="tab-button" onclick="switchTab('geography')">
+                            <i class="fas fa-globe mr-2"></i>Geographic Analysis
+                        </button>
+                        <button class="tab-button" onclick="switchTab('cohorts')">
+                            <i class="fas fa-layer-group mr-2"></i>Cohort Analysis
+                        </button>
+                    </div>
+                    
+                    <!-- Sales Trends Tab -->
+                    <div id="sales-tab" class="tab-content active">
+                        <div class="story-card mb-6">
+                            <div class="flex items-start gap-4">
+                                <div class="text-4xl">📊</div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">The Revenue Rhythm: Understanding Our Sales Heartbeat</h4>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Sales data tells the story of seasonal rhythms, customer cycles, and market responses. 
+                                        Like a heartbeat monitor for our business, these charts reveal when we're strongest and where we need attention.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="chart-wrapper" data-tooltip="Watch how our business breathes with quarterly cycles - peaks, valleys, and recovery patterns">
+                                <div class="bg-blue-50 p-4 rounded-lg mb-3">
+                                    <h4 class="font-semibold text-gray-700 mb-2">📈 Quarterly Sales Journey</h4>
+                                    <p class="text-sm text-gray-600">"Each quarter tells a story - from seasonal peaks to strategic valleys, revealing the rhythm of customer demand."</p>
+                                </div>
+                                <iframe class="chart-iframe" src="quarterly_sales_chart.html" loading="lazy"></iframe>
+                            </div>
+                            <div class="chart-wrapper" data-tooltip="Monthly granularity reveals the day-to-day pulse of customer engagement and purchasing decisions">
+                                <div class="bg-green-50 p-4 rounded-lg mb-3">
+                                    <h4 class="font-semibold text-gray-700 mb-2">📅 Monthly Deep Dive</h4>
+                                    <p class="text-sm text-gray-600">"Month by month, we see the detailed story of customer behavior, seasonal patterns, and growth opportunities."</p>
+                                </div>
+                                <iframe class="chart-iframe" src="monthly_sales_chart.html" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Customer Analytics Tab -->
+                    <div id="customers-tab" class="tab-content">
+                        <div class="story-card mb-6">
+                            <div class="flex items-start gap-4">
+                                <div class="text-4xl">👥</div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">The Human Stories Behind the Numbers</h4>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Every customer is a unique story - from the occasional browser spending £5 to the passionate collector investing £500,000+. 
+                                        Understanding these human stories is the key to sustainable growth.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="chart-wrapper" data-tooltip="Meet our VIP customers - their stories reveal what creates deep loyalty and massive value">
+                                <div class="bg-purple-50 p-4 rounded-lg mb-3">
+                                    <h4 class="font-semibold text-gray-700 mb-2">👑 Customer Champions</h4>
+                                    <p class="text-sm text-gray-600">"Our top 10 customers represent different archetypes of loyalty - from collectors to businesses to gift enthusiasts."</p>
+                                </div>
+                                <iframe class="chart-iframe" src="top_10_customers_chart.html" loading="lazy"></iframe>
+                            </div>
+                            <div class="chart-wrapper" data-tooltip="A global tapestry of customers - each country represents cultural preferences and market opportunities">
+                                <div class="bg-orange-50 p-4 rounded-lg mb-3">
+                                    <h4 class="font-semibold text-gray-700 mb-2">🌍 Global Customer Family</h4>
+                                    <p class="text-sm text-gray-600">"37 countries, thousands of customers, infinite stories - our global reach shows both success and untapped potential."</p>
+                                </div>
+                                <iframe class="chart-iframe" src="unique_customers_chart.html" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <div class="chart-wrapper" data-tooltip="The lifecycle heatmap shows the journey from first purchase to long-term loyalty">
+                                <div class="bg-indigo-50 p-4 rounded-lg mb-3">
+                                    <h4 class="font-semibold text-gray-700 mb-2">🔄 Customer Lifecycle Journey</h4>
+                                    <p class="text-sm text-gray-600">"This heatmap is like a GPS for customer relationships - showing where customers stay, where they leave, and where intervention can create loyalty."</p>
+                                </div>
+                                <iframe class="chart-iframe" style="height: 600px;" src="cohort_retention_heatmap.html" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Performance Tab -->
+                    <div id="products-tab" class="tab-content">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="chart-wrapper" data-tooltip="Best-selling products ranked by quantity sold and revenue impact">
+                                <h4 class="font-semibold mb-3 text-gray-700">Best-Selling Products</h4>
+                                <iframe class="chart-iframe" src="bestselling_products_chart.html" loading="lazy"></iframe>
+                            </div>
+                            <div class="chart-wrapper" data-tooltip="Products with highest return rates requiring quality attention">
+                                <h4 class="font-semibold mb-3 text-gray-700">Most Returned Products</h4>
+                                <iframe class="chart-iframe" src="most_returns_chart.html" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Geographic Analysis Tab -->
+                    <div id="geography-tab" class="tab-content">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="chart-wrapper" data-tooltip="Top countries by sales revenue showing market dominance">
+                                <h4 class="font-semibold mb-3 text-gray-700">Top Countries by Sales</h4>
+                                <iframe class="chart-iframe" src="top_countries_sales_chart.html" loading="lazy"></iframe>
+                            </div>
+                            <div class="chart-wrapper" data-tooltip="Emerging markets with minimal presence but growth potential">
+                                <h4 class="font-semibold mb-3 text-gray-700">Emerging Markets</h4>
+                                <iframe class="chart-iframe" src="min_countries_sales_chart.html" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cohort Analysis Tab -->
+                    <div id="cohorts-tab" class="tab-content">
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="chart-wrapper" data-tooltip="Customer cohort quantity analysis showing purchasing patterns over time">
+                                <h4 class="font-semibold mb-3 text-gray-700">Cohort Quantity Analysis</h4>
+                                <iframe class="chart-iframe" style="height: 600px;" src="cohort_quantity_heatmap.html" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading Progress Bar -->
+                <div id="loadingProgress" class="progress-bar mt-4" style="display: none;">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Major Insights Reveal -->
+    <section id="insights-reveal" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="chapter-header">
+                <div class="chapter-number">3</div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">The Revelation: Breakthrough Insights</h2>
+                <p class="text-lg text-gray-600 mb-8">After analyzing millions of data points, five game-changing insights emerged. 
+                These aren't just statistics—they're strategic advantages waiting to be leveraged.</p>
+            </div>
+            
+            <!-- Second Aha Moment -->
+            <div class="aha-moment mb-12">
+                <h3 class="text-xl font-bold mb-3 ml-6">Aha Moment #2: The £500K Customer Phenomenon</h3>
+                <p class="text-gray-700 mb-4">
+                    One customer spent <strong>£598,215</strong>. That's not a typo—it's the power of understanding what creates extraordinary customer value. 
+                    This single insight reveals that our business model has potential we've barely tapped.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">£598K</div>
+                        <div class="text-sm text-gray-600">Top Customer Spend</div>
+                    </div>
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600">110x</div>
+                        <div class="text-sm text-gray-600">Average Order Multiple</div>
+                    </div>
+                    <div class="text-center p-4 bg-purple-100 rounded-lg">
+                        <div class="text-2xl font-bold text-purple-600">4.3%</div>
+                        <div class="text-sm text-gray-600">Of Total Revenue</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Archetypes Story -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                        <span class="text-3xl">🎭</span>
+                        <div>
+                            <div>Customer Archetypes</div>
+                            <div class="text-sm font-normal text-gray-600">The personalities behind our success</div>
+                        </div>
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-green-900">👑 The Collector King</div>
+                                    <div class="text-sm text-green-700 mt-1">Customer ID 18102 from UK</div>
+                                </div>
+                                <span class="insight-badge text-white px-3 py-1 rounded-full text-sm">£598,215</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2">"Passionate about quality, invests deeply in products they love. Represents the pinnacle of customer loyalty."</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-blue-900">🌍 The Global Enthusiast</div>
+                                    <div class="text-sm text-blue-700 mt-1">Netherlands Customer</div>
+                                </div>
+                                <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">£523,342</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2">"Proves that international customers can be just as valuable as domestic ones when properly engaged."</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-lg border-l-4 border-red-400">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-red-900">🔄 The Return Champion</div>
+                                    <div class="text-sm text-red-700 mt-1">Customer ID 17399 from UK</div>
+                                </div>
+                                <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">-£25,111</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2">"Even high-return customers teach us valuable lessons about product quality and customer service."</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="text-sm font-medium text-gray-700 mb-2">Customer Insight</div>
+                            <div class="text-sm text-gray-600">"These archetypes show us that customer value isn't just about spending—it's about understanding different motivations and serving each segment appropriately."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Customer Spending Analysis -->
+                <div class="chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6">
+                        <i class="fas fa-users mr-2 text-blue-500"></i>Customer Spending Analysis
+                    </h3>
+                    <div class="chart-wrapper" data-tooltip="Minimal spenders analysis identifying customer segments">
+                        <iframe class="chart-iframe" style="height: 350px;" src="min_spenders_chart.html" loading="lazy"></iframe>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button class="interactive-element bg-blue-100 hover:bg-blue-200 px-4 py-2 rounded-lg text-blue-700 font-medium" onclick="showCustomerInsights()">
+                            <i class="fas fa-analytics mr-2"></i>View Detailed Customer Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cohort Analysis Preview -->
+            <div id="cohorts" class="chart-container rounded-xl p-8 border">
+                <h3 class="text-xl font-semibold mb-6">
+                    <i class="fas fa-layer-group mr-2 text-purple-500"></i>Customer Cohort Analysis
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <div class="text-2xl font-bold text-purple-600">45%</div>
+                        <div class="text-sm text-gray-600">Core Retention Rate</div>
+                        <div class="text-xs text-gray-500 mt-1">Stable customer plateau</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">52.99%</div>
+                        <div class="text-sm text-gray-600">Best Onboarding</div>
+                        <div class="text-xs text-gray-500 mt-1">Q3 2011 cohort success</div>
+                    </div>
+                    <div class="text-center p-4 bg-red-50 rounded-lg">
+                        <div class="text-2xl font-bold text-red-600">21.3%</div>
+                        <div class="text-sm text-gray-600">Worst Onboarding</div>
+                        <div class="text-xs text-gray-500 mt-1">Q4 2010 challenges</div>
+                    </div>
+                </div>
+                <div class="chart-wrapper" data-tooltip="Interactive cohort retention heatmap showing customer lifecycle patterns">
+                    <iframe class="chart-iframe" style="height: 400px;" src="cohort_retention_heatmap.html" loading="lazy"></iframe>
+                </div>
+                <div class="mt-4 text-center">
+                    <button class="interactive-element bg-purple-100 hover:bg-purple-200 px-4 py-2 rounded-lg text-purple-700 font-medium" onclick="showCohortInsights()">
+                        <i class="fas fa-layer-group mr-2"></i>Deep Dive into Cohort Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Performance -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Product Performance Highlights</h2>
+                <p class="text-lg text-gray-600">Bestsellers, return patterns, and category insights driving business decisions</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Bestselling Products -->
+                <div class="chart-container rounded-xl p-8 border bg-white">
+                    <h3 class="text-xl font-semibold mb-6">
+                        <i class="fas fa-medal mr-2 text-yellow-500"></i>Top Performing Products
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-yellow-50 rounded-lg">
+                            <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-sm mr-4">1</div>
+                            <div class="flex-1">
+                                <div class="font-medium">World War II Gliders</div>
+                                <div class="text-sm text-gray-600">107,000 units sold | Collectibles category</div>
+                            </div>
+                            <div class="text-yellow-600 font-bold">★ Bestseller</div>
+                        </div>
+                        <div class="flex items-center p-4 bg-blue-50 rounded-lg">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm mr-4">2</div>
+                            <div class="flex-1">
+                                <div class="font-medium">Kitchen Storage Items</div>
+                                <div class="text-sm text-gray-600">Various holders and cake cases | Practical category</div>
+                            </div>
+                            <div class="text-blue-600 font-bold">Utility</div>
+                        </div>
+                        <div class="flex items-center p-4 bg-green-50 rounded-lg">
+                            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm mr-4">3</div>
+                            <div class="flex-1">
+                                <div class="font-medium">Fashion Accessories</div>
+                                <div class="text-sm text-gray-600">Purses and jumbo bags | Fashion category</div>
+                            </div>
+                            <div class="text-green-600 font-bold">Popular</div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <button class="w-full py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 interactive-element">
+                            View Complete Product Rankings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Return Analysis -->
+                <div class="chart-container rounded-xl p-8 border bg-white">
+                    <h3 class="text-xl font-semibold mb-6">
+                        <i class="fas fa-undo mr-2 text-red-500"></i>Return Pattern Analysis
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-red-50 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">White Cherry Lights</span>
+                                <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">105 returns</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Decorative items category - quality concerns</p>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded-lg">
+                            <div class="font-medium mb-2">High Return Categories</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-orange-200 text-orange-800 px-2 py-1 rounded text-xs">Candles</span>
+                                <span class="bg-orange-200 text-orange-800 px-2 py-1 rounded text-xs">Flasks</span>
+                                <span class="bg-orange-200 text-orange-800 px-2 py-1 rounded text-xs">Magnets</span>
+                                <span class="bg-orange-200 text-orange-800 px-2 py-1 rounded text-xs">Lights</span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg">
+                            <div class="font-medium mb-1">Quality Impact</div>
+                            <p class="text-sm text-gray-600">Decorative items show higher return rates than practical products</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <button class="w-full py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 interactive-element">
+                            Analyze Return Patterns
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Insights -->
+            <div class="mt-8 chart-container rounded-xl p-8 border bg-white">
+                <h3 class="text-xl font-semibold mb-6">
+                    <i class="fas fa-lightbulb mr-2 text-amber-500"></i>Product Strategy Insights
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <i class="fas fa-trophy text-3xl text-blue-500 mb-3"></i>
+                        <h4 class="font-semibold mb-2">Collectibles Dominance</h4>
+                        <p class="text-sm text-gray-600">WWII Gliders show massive market appeal for historical collectibles</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <i class="fas fa-tools text-3xl text-green-500 mb-3"></i>
+                        <h4 class="font-semibold mb-2">Practical Appeal</h4>
+                        <p class="text-sm text-gray-600">Kitchen and storage items show consistent demand and low returns</p>
+                    </div>
+                    <div class="text-center p-4 bg-red-50 rounded-lg">
+                        <i class="fas fa-exclamation-triangle text-3xl text-red-500 mb-3"></i>
+                        <h4 class="font-semibold mb-2">Quality Concerns</h4>
+                        <p class="text-sm text-gray-600">Decorative items need quality improvements to reduce returns</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Geographic Analysis -->
+    <section id="geography" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Geographic Market Analysis</h2>
+                <p class="text-lg text-gray-600">Market penetration, expansion opportunities, and regional performance insights</p>
+            </div>
+
+            <!-- Market Overview -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <div class="lg:col-span-2 chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6">
+                        <i class="fas fa-globe mr-2 text-blue-500"></i>Market Distribution
+                    </h3>
+                    <div class="chart-wrapper" data-tooltip="Geographic sales distribution showing market penetration worldwide">
+                        <iframe class="chart-iframe" style="height: 400px;" src="top_countries_sales_chart.html" loading="lazy"></iframe>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button class="interactive-element bg-blue-100 hover:bg-blue-200 px-4 py-2 rounded-lg text-blue-700 font-medium" onclick="showGeographicInsights()">
+                            <i class="fas fa-globe mr-2"></i>Explore Market Opportunities
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6">
+                        <i class="fas fa-flag mr-2 text-green-500"></i>Top Markets
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 bg-blue-50 rounded">
+                            <span class="font-medium">🇬🇧 United Kingdom</span>
+                            <span class="bg-blue-500 text-white px-2 py-1 rounded text-sm">£13.8M</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded">
+                            <span class="font-medium">🇮🇪 Ireland</span>
+                            <span class="bg-green-500 text-white px-2 py-1 rounded text-sm">£579K</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-orange-50 rounded">
+                            <span class="font-medium">🇳🇱 Netherlands</span>
+                            <span class="bg-orange-500 text-white px-2 py-1 rounded text-sm">£549K</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-purple-50 rounded">
+                            <span class="font-medium">🇩🇪 Germany</span>
+                            <span class="bg-purple-500 text-white px-2 py-1 rounded text-sm">£418K</span>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded">
+                            <span class="text-sm text-gray-600">+33 other countries</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geographic Insights -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6">
+                        <i class="fas fa-chart-bar mr-2 text-indigo-500"></i>Market Opportunities
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-indigo-50 rounded-lg">
+                            <div class="font-medium text-indigo-900 mb-2">UK Dominance</div>
+                            <p class="text-sm text-gray-600">95%+ of revenue from single market - both strength and risk</p>
+                            <div class="mt-2 text-xs text-indigo-600">5,410 customers | £13.8M revenue</div>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <div class="font-medium text-green-900 mb-2">European Potential</div>
+                            <p class="text-sm text-gray-600">Strong secondary markets in Ireland, Netherlands, Germany</p>
+                            <div class="mt-2 text-xs text-green-600">23x growth opportunity vs current performance</div>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg">
+                            <div class="font-medium text-yellow-900 mb-2">Emerging Markets</div>
+                            <p class="text-sm text-gray-600">25+ countries with minimal presence (1-2 customers each)</p>
+                            <div class="mt-2 text-xs text-yellow-600">Untapped global expansion potential</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container rounded-xl p-8 border">
+                    <h3 class="text-xl font-semibold mb-6">
+                        <i class="fas fa-target mr-2 text-red-500"></i>Expansion Strategy
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-red-50 rounded-lg">
+                            <div class="font-medium text-red-900 mb-2">Phase 1: Core European Markets</div>
+                            <p class="text-sm text-gray-600">Focus on Ireland, Netherlands, Germany expansion</p>
+                            <div class="flex flex-wrap gap-1 mt-2">
+                                <span class="bg-red-200 text-red-800 px-2 py-1 rounded text-xs">High ROI</span>
+                                <span class="bg-red-200 text-red-800 px-2 py-1 rounded text-xs">Low Risk</span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <div class="font-medium text-blue-900 mb-2">Phase 2: Nordic Expansion</div>
+                            <p class="text-sm text-gray-600">Sweden, Norway, Denmark market entry</p>
+                            <div class="flex flex-wrap gap-1 mt-2">
+                                <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded text-xs">Medium ROI</span>
+                                <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded text-xs">Cultural Fit</span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <div class="font-medium text-purple-900 mb-2">Phase 3: Global Markets</div>
+                            <p class="text-sm text-gray-600">Australia, Canada, US market exploration</p>
+                            <div class="flex flex-wrap gap-1 mt-2">
+                                <span class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-xs">High Potential</span>
+                                <span class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-xs">Long-term</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 4: The Solution -->
+    <section id="recommendations" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="chapter-header">
+                <div class="chapter-number">4</div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">The Solution: Strategic Action Plan</h2>
+                <p class="text-lg text-gray-600 mb-8">Armed with insights, we now have a clear roadmap. This isn't just planning—it's 
+                transformation guided by data and powered by understanding our customers' true needs.</p>
+            </div>
+            
+            <!-- Third Aha Moment -->
+            <div class="aha-moment mb-12">
+                <h3 class="text-xl font-bold mb-3 ml-6">Aha Moment #3: The 420% ROI Opportunity</h3>
+                <p class="text-gray-700 mb-4">
+                    Our analysis reveals a stunning opportunity: investing £675K in strategic initiatives could generate 
+                    <strong>£3.5M+ in annual revenue impact</strong>. That's not just growth—that's transformation.
+                </p>
+                <div class="impact-metric">
+                    <div class="text-3xl font-bold text-green-600 mb-2">420% ROI</div>
+                    <div class="text-lg text-green-700">Return on Investment Potential</div>
+                    <div class="text-sm text-gray-600 mt-2">£675K investment → £3.5M+ annual impact</div>
+                </div>
+            </div>
+            
+            <!-- Transformation Metaphor -->
+            <div class="metaphor-visual mb-12">
+                <h3 class="text-xl font-bold mb-3">From Caterpillar to Butterfly: Business Transformation</h3>
+                <p class="text-gray-700 mb-4">
+                    Right now, we're like a caterpillar that has grown strong in its local environment (UK market dominance). 
+                    But the data shows we're ready for metamorphosis—transforming into a butterfly that can thrive across global markets.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="text-center p-4 bg-white rounded-lg">
+                        <div class="text-3xl mb-2">🐛</div>
+                        <div class="font-medium">Current State</div>
+                        <div class="text-gray-600">UK-focused, £13.8M revenue</div>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded-lg">
+                        <div class="text-3xl mb-2">🛡️</div>
+                        <div class="font-medium">Transformation</div>
+                        <div class="text-gray-600">Strategic investment period</div>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded-lg">
+                        <div class="text-3xl mb-2">🦋</div>
+                        <div class="font-medium">Future State</div>
+                        <div class="text-gray-600">Global presence, £20M+ potential</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Overview -->
+            <div class="chart-container rounded-xl p-8 border bg-white mb-12">
+                <h3 class="text-2xl font-semibold mb-8 text-center">
+                    <i class="fas fa-bullseye mr-2 text-green-500"></i>Investment Strategy Overview
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center p-6 bg-green-50 rounded-lg">
+                        <div class="text-3xl font-bold text-green-600 mb-2">£675K</div>
+                        <div class="text-sm font-medium text-gray-700">Total Investment</div>
+                        <div class="text-xs text-gray-500 mt-1">Required Budget</div>
+                    </div>
+                    <div class="text-center p-6 bg-blue-50 rounded-lg">
+                        <div class="text-3xl font-bold text-blue-600 mb-2">£3.5M+</div>
+                        <div class="text-sm font-medium text-gray-700">Expected Returns</div>
+                        <div class="text-xs text-gray-500 mt-1">Annual Revenue Impact</div>
+                    </div>
+                    <div class="text-center p-6 bg-purple-50 rounded-lg">
+                        <div class="text-3xl font-bold text-purple-600 mb-2">420%</div>
+                        <div class="text-sm font-medium text-gray-700">Year 1 ROI</div>
+                        <div class="text-xs text-gray-500 mt-1">Return on Investment</div>
+                    </div>
+                    <div class="text-center p-6 bg-orange-50 rounded-lg">
+                        <div class="text-3xl font-bold text-orange-600 mb-2">7 Months</div>
+                        <div class="text-sm font-medium text-gray-700">Payback Period</div>
+                        <div class="text-xs text-gray-500 mt-1">Break-even Timeline</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategic Roadmap -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Phase 1 -->
+                <div class="chart-container rounded-xl p-8 border bg-white">
+                    <h3 class="text-xl font-semibold mb-6 text-blue-600">
+                        <i class="fas fa-play mr-2"></i>Phase 1: Foundation (Months 1-3)
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Customer Lifecycle Optimization</h4>
+                            <p class="text-sm text-gray-600">Implement Q3 2011 onboarding processes company-wide</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Quality Improvement</h4>
+                            <p class="text-sm text-gray-600">Launch quality program for decorative items</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Promotional Timing</h4>
+                            <p class="text-sm text-gray-600">Optimize campaigns for months 3-5 lifecycle</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                        <div class="font-medium text-gray-900">Expected Impact</div>
+                        <div class="text-sm text-gray-600">£300K+ revenue increase, £50K cost savings</div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="chart-container rounded-xl p-8 border bg-white">
+                    <h3 class="text-xl font-semibold mb-6 text-green-600">
+                        <i class="fas fa-rocket mr-2"></i>Phase 2: Expansion (Months 4-8)
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Geographic Expansion</h4>
+                            <p class="text-sm text-gray-600">Launch campaigns in Ireland, Netherlands, Germany</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Product Line Extension</h4>
+                            <p class="text-sm text-gray-600">Expand WWII Gliders and collectibles portfolio</p>
+                        </div>
+                        <div class="p-4 bg-indigo-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Regional Strategies</h4>
+                            <p class="text-sm text-gray-600">Implement geographic-specific retention programs</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                        <div class="font-medium text-gray-900">Expected Impact</div>
+                        <div class="text-sm text-gray-600">£1.5M+ new market revenue, £500K+ product expansion</div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="chart-container rounded-xl p-8 border bg-white">
+                    <h3 class="text-xl font-semibold mb-6 text-purple-600">
+                        <i class="fas fa-chart-line mr-2"></i>Phase 3: Scale (Months 9-12)
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Market Scaling</h4>
+                            <p class="text-sm text-gray-600">Extend successful expansion to additional markets</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Seasonal Optimization</h4>
+                            <p class="text-sm text-gray-600">Develop Q1 revenue recovery programs</p>
+                        </div>
+                        <div class="p-4 bg-teal-50 rounded-lg">
+                            <h4 class="font-medium mb-2">Predictive Analytics</h4>
+                            <p class="text-sm text-gray-600">Build demand planning and forecasting systems</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                        <div class="font-medium text-gray-900">Expected Impact</div>
+                        <div class="text-sm text-gray-600">£2M+ total new revenue, 20%+ efficiency improvement</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Aha Moment -->
+            <div class="aha-moment mb-12">
+                <h3 class="text-xl font-bold mb-3 ml-6">Aha Moment #4: The 18-Month Transformation Timeline</h3>
+                <p class="text-gray-700 mb-4">
+                    We don't need years to see results. Our data-driven roadmap shows a clear path to <strong>£20M+ revenue within 18 months</strong> 
+                    through systematic execution of customer lifecycle optimization, geographic expansion, and product portfolio enhancement.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600">Months 1-6</div>
+                        <div class="text-sm text-gray-600">Foundation & Optimization</div>
+                        <div class="text-xs text-gray-500">+£2M revenue impact</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">Months 7-12</div>
+                        <div class="text-sm text-gray-600">Geographic Expansion</div>
+                        <div class="text-xs text-gray-500">+£3M revenue impact</div>
+                    </div>
+                    <div class="text-center p-4 bg-purple-100 rounded-lg">
+                        <div class="text-2xl font-bold text-purple-600">Months 13-18</div>
+                        <div class="text-sm text-gray-600">Scale & Optimize</div>
+                        <div class="text-xs text-gray-500">+£1.5M+ sustainable growth</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Metrics -->
+            <div class="chart-container rounded-xl p-8 border bg-white">
+                <h3 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="text-3xl">🎯</span>
+                    <div>
+                        <div>Success Metrics & Victory Indicators</div>
+                        <div class="text-sm font-normal text-gray-600">How we'll measure our transformation success</div>
+                    </div>
+                </h3>
+                <div class="story-card mb-6">
+                    <p class="text-gray-700">
+                        Success isn't just about hitting numbers—it's about building a more resilient, diverse, and customer-centric business. 
+                        Each metric below represents thousands of improved customer experiences and expanded market opportunities.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="impact-metric">
+                        <div class="text-3xl mb-2">💰</div>
+                        <div class="text-2xl font-bold text-amber-600">£20M+</div>
+                        <div class="text-sm font-medium">Revenue Transformation</div>
+                        <div class="text-xs text-gray-500">45% growth from current £13.8M</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="text-3xl mb-2">👥</div>
+                        <div class="text-2xl font-bold text-blue-600">8,500+</div>
+                        <div class="text-sm font-medium">Global Customer Family</div>
+                        <div class="text-xs text-gray-500">57% expansion from 5,410</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="text-3xl mb-2">🌍</div>
+                        <div class="text-2xl font-bold text-green-600">25%</div>
+                        <div class="text-sm font-medium">International Revenue</div>
+                        <div class="text-xs text-gray-500">From 5% to 25% global diversification</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="text-3xl mb-2">❤️</div>
+                        <div class="text-2xl font-bold text-purple-600">60%</div>
+                        <div class="text-sm font-medium">Customer Loyalty Rate</div>
+                        <div class="text-xs text-gray-500">From 45% to 60% retention improvement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Data Explorer -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Interactive Data Explorer</h2>
+                <p class="text-lg text-gray-600">Dive deeper into the data with interactive visualizations and detailed analytics</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Chart Viewers -->
+                <div class="chart-container rounded-xl p-6 border card-hover">
+                    <div class="text-center">
+                        <i class="fas fa-chart-area text-4xl text-blue-500 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Sales Trends</h3>
+                        <p class="text-sm text-gray-600 mb-4">Quarterly and monthly sales performance</p>
+                        <button class="w-full py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 interactive-element">
+                            View Sales Charts
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-container rounded-xl p-6 border card-hover">
+                    <div class="text-center">
+                        <i class="fas fa-users text-4xl text-green-500 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Customer Analytics</h3>
+                        <p class="text-sm text-gray-600 mb-4">Spending patterns and geographic distribution</p>
+                        <button class="w-full py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 interactive-element">
+                            Explore Customers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-container rounded-xl p-6 border card-hover">
+                    <div class="text-center">
+                        <i class="fas fa-box text-4xl text-purple-500 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Product Performance</h3>
+                        <p class="text-sm text-gray-600 mb-4">Bestsellers and return analysis</p>
+                        <button class="w-full py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 interactive-element">
+                            Analyze Products
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-container rounded-xl p-6 border card-hover">
+                    <div class="text-center">
+                        <i class="fas fa-globe text-4xl text-orange-500 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Geographic Insights</h3>
+                        <p class="text-sm text-gray-600 mb-4">Market penetration and opportunities</p>
+                        <button class="w-full py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 interactive-element">
+                            Explore Markets
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-container rounded-xl p-6 border card-hover">
+                    <div class="text-center">
+                        <i class="fas fa-layer-group text-4xl text-indigo-500 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Cohort Analysis</h3>
+                        <p class="text-sm text-gray-600 mb-4">Customer retention and lifecycle</p>
+                        <button class="w-full py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 interactive-element">
+                            View Cohorts
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-container rounded-xl p-6 border card-hover">
+                    <div class="text-center">
+                        <i class="fas fa-download text-4xl text-gray-500 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Export Data</h3>
+                        <p class="text-sm text-gray-600 mb-4">Download reports and raw data</p>
+                        <button class="w-full py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 interactive-element">
+                            Export Reports
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Epic Conclusion -->
+    <section class="py-16 gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="story-card mb-12 text-gray-900">
+                <h2 class="text-4xl font-bold mb-6 flex items-center justify-center gap-4">
+                    <span class="text-5xl">🚀</span>
+                    The Journey from Insight to Impact
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="text-center p-4">
+                        <div class="text-3xl mb-3">🎯</div>
+                        <div class="font-bold text-lg mb-2">We Questioned</div>
+                        <div class="text-sm text-gray-600">Why 95% UK dominance?</div>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="text-3xl mb-3">🔍</div>
+                        <div class="font-bold text-lg mb-2">We Explored</div>
+                        <div class="text-sm text-gray-600">Deep-dived into patterns</div>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="text-3xl mb-3">💡</div>
+                        <div class="font-bold text-lg mb-2">We Discovered</div>
+                        <div class="text-sm text-gray-600">£500K customers exist!</div>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="text-3xl mb-3">📈</div>
+                        <div class="font-bold text-lg mb-2">We Strategized</div>
+                        <div class="text-sm text-gray-600">420% ROI pathway</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-3xl font-bold mb-6">Ready to Transform Your Business Story?</h2>
+            <p class="text-xl mb-8 max-w-4xl mx-auto opacity-90">
+                This isn't just a business plan—it's a transformation story. From a UK-focused £13.8M business to a global £20M+ enterprise, 
+                guided by customer insights, powered by data, and driven by the understanding that every customer is a story waiting to unfold.
+            </p>
+            
+            <!-- Call to Action with Story Context -->
+            <div class="bg-white bg-opacity-10 rounded-2xl p-8 mb-8 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4">Your Data Story Continues...</h3>
+                <p class="text-lg opacity-90 mb-6">
+                    Every great transformation begins with understanding where you are and envisioning where you could be. 
+                    We've shown you the path—now it's time to take the first step.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-3 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-100 interactive-element">
+                    <i class="fas fa-file-download mr-2"></i>Download Executive Report
+                </button>
+                <button class="px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 interactive-element">
+                    <i class="fas fa-calendar-alt mr-2"></i>Schedule Strategy Meeting
+                </button>
+            </div>
+            <div class="mt-12 text-sm opacity-70">
+                <p>This analysis synthesizes comprehensive data from 2010-2011 operations including customer cohorts, 
+                geographic performance, product analytics, and seasonal trends.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="font-semibold mb-4">Analysis Components</h3>
+                    <ul class="space-y-2 text-sm opacity-80">
+                        <li>Customer Cohort Analysis</li>
+                        <li>Geographic Market Assessment</li>
+                        <li>Product Performance Review</li>
+                        <li>Quarterly Sales Analysis</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Business Intelligence</h3>
+                    <ul class="space-y-2 text-sm opacity-80">
+                        <li>Customer Lifetime Value</li>
+                        <li>Retention Optimization</li>
+                        <li>Market Expansion Strategy</li>
+                        <li>ROI Projections</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Data Sources</h3>
+                    <ul class="space-y-2 text-sm opacity-80">
+                        <li>Transaction Database (2010-2011)</li>
+                        <li>Customer Behavior Analytics</li>
+                        <li>Product Performance Metrics</li>
+                        <li>Return Pattern Analysis</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm opacity-60">
+                <p>© 2024 Online Retail Analytics Dashboard | Data-Driven Business Intelligence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced JavaScript for Full Interactivity -->
+    <script>
+        // Enhanced Dashboard state management with story tracking
+        const dashboardState = {
+            activeTab: 'sales',
+            filters: {
+                time: 'all',
+                metric: 'revenue',
+                region: 'all'
+            },
+            isFullscreen: false,
+            loadedCharts: new Set(),
+            storyProgress: 0,
+            currentChapter: 1,
+            visitedSections: new Set(),
+            storyMilestones: {
+                'overview': { chapter: 1, progress: 25 },
+                'metrics': { chapter: 2, progress: 50 },
+                'insights-reveal': { chapter: 3, progress: 75 },
+                'recommendations': { chapter: 4, progress: 100 }
+            }
+        };
+        
+        // Initialize story-driven dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            setupTooltips();
+            setupSmoothScrolling();
+            setupIntersectionObserver();
+            setupCardAnimations();
+            animateOnScroll();
+            setupStoryTracking();
+            setupStoryNavigation();
+            initializeStoryProgress();
+            
+            // Log story dashboard initialization
+            console.log('📖 Story-Driven Analytics Dashboard loaded!');
+            console.log('🎭 Visual storytelling elements activated');
+            console.log('🚀 Narrative journey ready to begin');
+        });
+        
+        // Story tracking and navigation functions
+        function setupStoryTracking() {
+            const storyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.getAttribute('id');
+                        if (dashboardState.storyMilestones[sectionId]) {
+                            updateStoryProgress(sectionId);
+                        }
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            Object.keys(dashboardState.storyMilestones).forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    storyObserver.observe(section);
+                }
+            });
+        }
+        
+        function updateStoryProgress(sectionId) {
+            const milestone = dashboardState.storyMilestones[sectionId];
+            if (milestone) {
+                dashboardState.storyProgress = milestone.progress;
+                dashboardState.currentChapter = milestone.chapter;
+                dashboardState.visitedSections.add(sectionId);
+                
+                // Update visual progress indicators
+                updateProgressBar(milestone.progress);
+                updateStorySteps(milestone.chapter);
+                
+                // Trigger chapter-specific animations
+                triggerChapterAnimation(milestone.chapter);
+            }
+        }
+        
+        function updateProgressBar(progress) {
+            const progressBar = document.getElementById('storyProgress');
+            if (progressBar) {
+                progressBar.style.width = progress + '%';
+            }
+        }
+        
+        function updateStorySteps(currentChapter) {
+            const storySteps = document.querySelectorAll('.story-step');
+            storySteps.forEach((step, index) => {
+                const stepNumber = index + 1;
+                step.classList.remove('active', 'completed');
+                
+                if (stepNumber < currentChapter) {
+                    step.classList.add('completed');
+                } else if (stepNumber === currentChapter) {
+                    step.classList.add('active');
+                }
+            });
+        }
+        
+        function triggerChapterAnimation(chapter) {
+            // Add specific animations for each chapter revelation
+            const chapterElements = document.querySelectorAll(`.chapter-number`);
+            chapterElements.forEach(el => {
+                if (parseInt(el.textContent) === chapter) {
+                    el.classList.add('pulse');
+                    setTimeout(() => el.classList.remove('pulse'), 2000);
+                }
+            });
+            
+            // Celebrate major achievements
+            if (chapter === 3) {
+                setTimeout(() => {
+                    celebrateAchievement('💡 Major Insights Unlocked!');
+                    triggerConfetti();
+                }, 500);
+            }
+            
+            if (chapter === 4) {
+                setTimeout(() => {
+                    celebrateAchievement('🎯 Strategic Recommendations Ready!');
+                }, 500);
+            }
+        }
+        
+        function setupStoryNavigation() {
+            // Enhanced smooth scrolling with story context
+            const storySteps = document.querySelectorAll('.story-step');
+            storySteps.forEach(step => {
+                step.addEventListener('click', function() {
+                    const stepData = this.getAttribute('data-step');
+                    scrollToStorySection(stepData);
+                });
+            });
+        }
+        
+        function scrollToStorySection(stepData) {
+            const sectionMap = {
+                'problem': 'overview',
+                'exploration': 'metrics', 
+                'insights': 'insights-reveal',
+                'strategy': 'recommendations'
+            };
+            
+            const sectionId = sectionMap[stepData];
+            if (sectionId) {
+                scrollToSection(sectionId);
+            }
+        }
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Add story context notification
+                const milestone = dashboardState.storyMilestones[sectionId];
+                if (milestone) {
+                    const chapterNames = {
+                        1: 'The Challenge',
+                        2: 'The Discovery', 
+                        3: 'The Revelation',
+                        4: 'The Solution'
+                    };
+                    
+                    setTimeout(() => {
+                        showNotification(`Entering Chapter ${milestone.chapter}: ${chapterNames[milestone.chapter]}`, 'info');
+                    }, 500);
+                }
+            }
+        }
+        
+        function initializeStoryProgress() {
+            // Set initial story state
+            updateProgressBar(25); // Start at chapter 1
+            updateStorySteps(1);
+            
+            // Add story card hover effects
+            document.querySelectorAll('.story-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.classList.add('highlight');
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('highlight');
+                });
+            });
+            
+            // Add aha moment interactions
+            document.querySelectorAll('.aha-moment').forEach(moment => {
+                moment.addEventListener('click', function() {
+                    this.style.animation = 'pulse-glow 0.5s ease-in-out';
+                    showNotification('Insight highlighted! This is a key breakthrough in our analysis.', 'success');
+                });
+            });
+        }
+        
+        // Initialize all dashboard functionality
+        function initializeDashboard() {
+            // Add fade-in animation to all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+                section.classList.add('fade-in');
+            });
+            
+            // Initialize progress tracking for chart loading
+            trackChartLoading();
+        }
+        
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Update active tab button
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.tab-button').classList.add('active');
+            
+            // Update active tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            dashboardState.activeTab = tabName;
+            
+            // Trigger chart loading if not already loaded
+            loadTabCharts(tabName);
+            
+            // Add smooth transition effect
+            const activeContent = document.getElementById(`${tabName}-tab`);
+            activeContent.style.opacity = '0';
+            setTimeout(() => {
+                activeContent.style.opacity = '1';
+            }, 100);
+        }
+        
+        // Filter functionality
+        function filterCharts() {
+            const timeFilter = document.getElementById('timeFilter').value;
+            const metricFilter = document.getElementById('metricFilter').value;
+            const regionFilter = document.getElementById('regionFilter').value;
+            
+            dashboardState.filters = { 
+                time: timeFilter, 
+                metric: metricFilter, 
+                region: regionFilter 
+            };
+            
+            // Show loading progress
+            showLoadingProgress();
+            
+            // Simulate filter application with smooth animation
+            setTimeout(() => {
+                hideLoadingProgress();
+                showNotification(`Filters applied: ${timeFilter}, ${metricFilter}, ${regionFilter}`, 'success');
+            }, 1000);
+        }
+        
+        // Chart loading management
+        function loadTabCharts(tabName) {
+            if (dashboardState.loadedCharts.has(tabName)) return;
+            
+            const tabElement = document.getElementById(`${tabName}-tab`);
+            const iframes = tabElement.querySelectorAll('iframe');
+            
+            iframes.forEach((iframe, index) => {
+                setTimeout(() => {
+                    iframe.style.opacity = '0';
+                    iframe.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        iframe.style.transition = 'all 0.5s ease';
+                        iframe.style.opacity = '1';
+                        iframe.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+            
+            dashboardState.loadedCharts.add(tabName);
+        }
+        
+        // Export functionality
+        function exportReport() {
+            showLoadingProgress();
+            showNotification('Preparing comprehensive report...', 'info');
+            
+            // Simulate report generation
+            setTimeout(() => {
+                hideLoadingProgress();
+                
+                // Create downloadable report content
+                const reportData = generateReportData();
+                downloadReport(reportData);
+                
+                showNotification('Report exported successfully!', 'success');
+            }, 2000);
+        }
+        
+        // Generate report data
+        function generateReportData() {
+            const currentDate = new Date().toLocaleDateString();
+            const reportContent = `
+# Online Retail Analytics Report
+Generated on: ${currentDate}
+
+## Executive Summary
+- Total Revenue: £13.8M+
+- Active Customers: 5,410
+- Retention Rate: 45%
+- Countries Served: 37+
+
+## Key Insights
+- UK market dominance (95%+ revenue)
+- WWII Gliders bestseller success
+- Strong customer loyalty metrics
+- Geographic expansion opportunities
+
+## Recommendations
+- Focus on European market expansion
+- Implement Q3 2011 onboarding practices
+- Enhance decorative product quality
+- Develop predictive analytics capabilities
+
+This report synthesizes comprehensive data analysis from ${dashboardState.activeTab} perspective.
+            `;
+            return reportContent;
+        }
+        
+        // Download report
+        function downloadReport(content) {
+            const blob = new Blob([content], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `retail-analytics-report-${new Date().toISOString().split('T')[0]}.md`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // Fullscreen toggle
+        function toggleFullscreen() {
+            const chartContainer = document.querySelector('.chart-container');
+            
+            if (!dashboardState.isFullscreen) {
+                if (chartContainer.requestFullscreen) {
+                    chartContainer.requestFullscreen();
+                } else if (chartContainer.webkitRequestFullscreen) {
+                    chartContainer.webkitRequestFullscreen();
+                } else if (chartContainer.msRequestFullscreen) {
+                    chartContainer.msRequestFullscreen();
+                }
+                dashboardState.isFullscreen = true;
+                showNotification('Entered fullscreen mode', 'info');
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+                dashboardState.isFullscreen = false;
+                showNotification('Exited fullscreen mode', 'info');
+            }
+        }
+        
+        // Advanced tooltip system
+        function setupTooltips() {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            document.body.appendChild(tooltip);
+            
+            document.querySelectorAll('[data-tooltip]').forEach(element => {
+                element.addEventListener('mouseenter', function(e) {
+                    const text = this.getAttribute('data-tooltip');
+                    tooltip.textContent = text;
+                    tooltip.classList.add('show');
+                    updateTooltipPosition(e, tooltip);
+                });
+                
+                element.addEventListener('mousemove', function(e) {
+                    updateTooltipPosition(e, tooltip);
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    tooltip.classList.remove('show');
+                });
+            });
+        }
+        
+        function updateTooltipPosition(e, tooltip) {
+            const x = e.clientX + 10;
+            const y = e.clientY - 30;
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+        }
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg text-white z-50 ${getNotificationColor(type)} fade-in`;
+            notification.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <i class="fas ${getNotificationIcon(type)}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        function getNotificationColor(type) {
+            switch(type) {
+                case 'success': return 'bg-green-500';
+                case 'error': return 'bg-red-500';
+                case 'warning': return 'bg-yellow-500';
+                default: return 'bg-blue-500';
+            }
+        }
+        
+        function getNotificationIcon(type) {
+            switch(type) {
+                case 'success': return 'fa-check-circle';
+                case 'error': return 'fa-exclamation-circle';
+                case 'warning': return 'fa-exclamation-triangle';
+                default: return 'fa-info-circle';
+            }
+        }
+        
+        // Loading progress management
+        function showLoadingProgress() {
+            const progressBar = document.getElementById('loadingProgress');
+            const progressFill = progressBar.querySelector('.progress-fill');
+            
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 30;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                }
+                progressFill.style.width = progress + '%';
+            }, 200);
+        }
+        
+        function hideLoadingProgress() {
+            const progressBar = document.getElementById('loadingProgress');
+            const progressFill = progressBar.querySelector('.progress-fill');
+            
+            progressFill.style.width = '100%';
+            setTimeout(() => {
+                progressBar.style.display = 'none';
+            }, 500);
+        }
+        
+        // Track chart loading for performance
+        function trackChartLoading() {
+            const iframes = document.querySelectorAll('.chart-iframe');
+            iframes.forEach(iframe => {
+                iframe.addEventListener('load', function() {
+                    this.style.opacity = '0';
+                    this.style.transform = 'scale(0.95)';
+                    
+                    setTimeout(() => {
+                        this.style.transition = 'all 0.5s ease';
+                        this.style.opacity = '1';
+                        this.style.transform = 'scale(1)';
+                    }, 100);
+                });
+            });
+        }
+        
+        // Animate elements on scroll
+        function animateOnScroll() {
+            const animatedElements = document.querySelectorAll('.card-hover, .metric-card');
+            
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('bounce-in');
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(element => {
+                scrollObserver.observe(element);
+            });
+        }
+        
+        // Smooth scrolling for navigation
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Add pulse animation to target section
+                        target.classList.add('pulse');
+                        setTimeout(() => {
+                            target.classList.remove('pulse');
+                        }, 2000);
+                    }
+                });
+            });
+        }
+        
+        // Intersection observer for navigation highlighting
+        function setupIntersectionObserver() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        document.querySelectorAll('.nav-item').forEach(nav => {
+                            nav.classList.remove('bg-white', 'bg-opacity-20');
+                        });
+                        const activeNav = document.querySelector(`a[href="#${id}"]`);
+                        if (activeNav) {
+                            activeNav.classList.add('bg-white', 'bg-opacity-20');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section[id]').forEach(section => {
+                observer.observe(section);
+            });
+        }
+        
+        // Enhanced card animations
+        function setupCardAnimations() {
+            document.querySelectorAll('.card-hover').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                    this.style.boxShadow = '0 25px 50px rgba(0,0,0,0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+                });
+            });
+        }
+        
+        // Insight showing functions
+        function showCustomerInsights() {
+            showNotification('Loading detailed customer analysis...', 'info');
+            setTimeout(() => {
+                showNotification('Customer insights: High-value segments identified in UK market', 'success');
+            }, 1500);
+        }
+        
+        function showCohortInsights() {
+            showNotification('Analyzing cohort patterns...', 'info');
+            setTimeout(() => {
+                showNotification('Cohort analysis: Q3 2011 shows optimal onboarding success', 'success');
+            }, 1500);
+        }
+        
+        function showGeographicInsights() {
+            showNotification('Exploring geographic opportunities...', 'info');
+            setTimeout(() => {
+                showNotification('Geographic insights: 23x growth potential in European markets', 'success');
+            }, 1500);
+        }
+        
+        // Keyboard shortcuts for power users
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        switchTab('sales');
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        switchTab('customers');
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        switchTab('products');
+                        break;
+                    case '4':
+                        e.preventDefault();
+                        switchTab('geography');
+                        break;
+                    case '5':
+                        e.preventDefault();
+                        switchTab('cohorts');
+                        break;
+                    case 'e':
+                        e.preventDefault();
+                        exportReport();
+                        break;
+                    case 'f':
+                        e.preventDefault();
+                        toggleFullscreen();
+                        break;
+                }
+            }
+        });
+        
+        // Auto-save dashboard state
+        setInterval(() => {
+            localStorage.setItem('dashboardState', JSON.stringify(dashboardState));
+        }, 30000);
+        
+        // Restore dashboard state on load
+        window.addEventListener('load', () => {
+            const savedState = localStorage.getItem('dashboardState');
+            if (savedState) {
+                const state = JSON.parse(savedState);
+                // Restore filters
+                document.getElementById('timeFilter').value = state.filters?.time || 'all';
+                document.getElementById('metricFilter').value = state.filters?.metric || 'revenue';
+                document.getElementById('regionFilter').value = state.filters?.region || 'all';
+            }
+        });
+        
+        // Delightful Enhancement Functions
+        function initializeDelightfulFeatures() {
+            // Create confetti container
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti-container';
+            confettiContainer.id = 'confettiContainer';
+            document.body.appendChild(confettiContainer);
+            
+            // Create achievement badge container
+            const achievementBadge = document.createElement('div');
+            achievementBadge.className = 'achievement-badge';
+            achievementBadge.id = 'achievementBadge';
+            document.body.appendChild(achievementBadge);
+            
+            // Create power user hint
+            const powerUserHint = document.createElement('div');
+            powerUserHint.className = 'power-user-hint';
+            powerUserHint.id = 'powerUserHint';
+            powerUserHint.innerHTML = 'Press "K" for shortcuts 🚀';
+            document.body.appendChild(powerUserHint);
+            
+            // Create exploration progress indicator
+            const explorationProgress = document.createElement('div');
+            explorationProgress.className = 'exploration-progress';
+            explorationProgress.id = 'explorationProgress';
+            explorationProgress.innerHTML = 'Explorer Progress: 0/4 sections';
+            document.body.appendChild(explorationProgress);
+            
+            // Show subtle hints after a delay
+            setTimeout(() => {
+                powerUserHint.classList.add('show');
+                explorationProgress.classList.add('show');
+            }, 3000);
+            
+            // Hide power user hint after showing
+            setTimeout(() => {
+                powerUserHint.classList.remove('show');
+            }, 8000);
+        }
+        
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                switch(e.key.toLowerCase()) {
+                    case 'k':
+                        showKeyboardShortcuts();
+                        break;
+                    case '1':
+                        if (e.altKey) {
+                            scrollToSection('overview');
+                            celebrateSectionVisit();
+                        }
+                        break;
+                    case '2':
+                        if (e.altKey) {
+                            scrollToSection('metrics');
+                            celebrateSectionVisit();
+                        }
+                        break;
+                    case '3':
+                        if (e.altKey) {
+                            scrollToSection('insights-reveal');
+                            celebrateSectionVisit();
+                        }
+                        break;
+                    case '4':
+                        if (e.altKey) {
+                            scrollToSection('recommendations');
+                            celebrateSectionVisit();
+                        }
+                        break;
+                    case 'r':
+                        if (e.ctrlKey || e.metaKey) {
+                            e.preventDefault();
+                            refreshWithStyle();
+                        }
+                        break;
+                }
+            });
+        }
+        
+        function showKeyboardShortcuts() {
+            const shortcutsModal = document.createElement('div');
+            shortcutsModal.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(248,250,252,0.98));
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+                z-index: 10000;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(226, 232, 240, 0.8);
+                animation: slideInWithBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            `;
+            
+            shortcutsModal.innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 32px; margin-bottom: 10px;">⚡</div>
+                    <h3 style="color: var(--executive-navy); font-weight: 700; margin-bottom: 5px;">Power User Shortcuts</h3>
+                    <p style="color: var(--executive-gray); font-size: 14px;">Executive efficiency at your fingertips</p>
+                </div>
+                <div style="text-align: left; line-height: 2; color: var(--executive-gray);">
+                    <div><strong>Alt + 1-4:</strong> Jump to sections</div>
+                    <div><strong>K:</strong> Show shortcuts (you're here!)</div>
+                    <div><strong>Ctrl/Cmd + R:</strong> Stylish refresh</div>
+                    <div><strong>Scroll:</strong> Discover parallax magic</div>
+                    <div><strong>Hover:</strong> Find delightful surprises</div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="background: var(--executive-blue); color: white; border: none; 
+                                   padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;
+                                   transition: all 0.3s ease;" 
+                            onmouseover="this.style.background='var(--executive-accent)'"
+                            onmouseout="this.style.background='var(--executive-blue)'">Got it! 🚀</button>
+                </div>
+            `;
+            
+            document.body.appendChild(shortcutsModal);
+            
+            // Auto-remove after 8 seconds
+            setTimeout(() => {
+                if (shortcutsModal.parentElement) {
+                    shortcutsModal.remove();
+                }
+            }, 8000);
+        }
+        
+        function celebrateAchievement(message) {
+            const badge = document.getElementById('achievementBadge');
+            if (badge) {
+                badge.innerHTML = `✨ ${message}`;
+                badge.classList.add('show');
+                
+                setTimeout(() => {
+                    badge.classList.remove('show');
+                }, 4000);
+            }
+        }
+        
+        function triggerConfetti() {
+            const container = document.getElementById('confettiContainer');
+            if (!container) return;
+            
+            const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-piece';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+                    
+                    container.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        if (confetti.parentElement) {
+                            confetti.remove();
+                        }
+                    }, 5000);
+                }, i * 50);
+            }
+        }
+        
+        function addSuccessMetricAnimations() {
+            // Add celebrations to high-value metrics
+            const successMetrics = document.querySelectorAll('.metric-card, .aha-moment');
+            successMetrics.forEach(metric => {
+                metric.classList.add('success-metric', 'sparkle-effect');
+                metric.addEventListener('mouseenter', () => {
+                    metric.classList.add('celebration-active');
+                    setTimeout(() => metric.classList.remove('celebration-active'), 800);
+                });
+            });
+            
+            // Add gentle pulse to important insights
+            const insightCards = document.querySelectorAll('.aha-moment, .insight-card, .top-stats-card');
+            insightCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('pulse-glow');
+                }, index * 200);
+            });
+        }
+        
+        function setupProgressGamification() {
+            const progressIndicator = document.getElementById('explorationProgress');
+            let sectionsExplored = 0;
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.getAttribute('id');
+                        if (dashboardState.storyMilestones[sectionId] && !dashboardState.visitedSections.has(sectionId)) {
+                            sectionsExplored++;
+                            updateExplorationProgress(sectionsExplored);
+                            
+                            if (sectionsExplored === 4) {
+                                celebrateAchievement('🏆 Master Explorer Unlocked!');
+                                triggerConfetti();
+                            }
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            Object.keys(dashboardState.storyMilestones).forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) observer.observe(section);
+            });
+        }
+        
+        function updateExplorationProgress(count) {
+            const progressElement = document.getElementById('explorationProgress');
+            if (progressElement) {
+                progressElement.innerHTML = `Explorer Progress: ${count}/4 sections ${'⭐'.repeat(count)}`;
+                progressElement.classList.add('celebration-active');
+                setTimeout(() => progressElement.classList.remove('celebration-active'), 600);
+            }
+        }
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function celebrateSectionVisit() {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 24px;
+                z-index: 1000;
+                animation: floatUp 2s ease-out forwards;
+                pointer-events: none;
+            `;
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+        
+        function refreshWithStyle() {
+            const refreshOverlay = document.createElement('div');
+            refreshOverlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(14, 165, 233, 0.1));
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                font-weight: 600;
+                color: var(--executive-blue);
+                animation: slideInWithBounce 0.5s ease forwards;
+            `;
+            refreshOverlay.innerHTML = '🔄 Refreshing with style...';
+            document.body.appendChild(refreshOverlay);
+            
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+        
+        function showPowerUserHints() {
+            const hints = [
+                "💡 Hover over metrics for celebrations!",
+                "⌨️ Try keyboard shortcuts for ninja navigation",
+                "🎯 Complete all sections for special rewards",
+                "✨ Look for sparkles on high-value insights"
+            ];
+            
+            let hintIndex = 0;
+            const showNextHint = () => {
+                if (hintIndex < hints.length) {
+                    setTimeout(() => {
+                        const hintElement = document.getElementById('powerUserHint');
+                        if (hintElement) {
+                            hintElement.innerHTML = hints[hintIndex];
+                            hintElement.classList.add('show');
+                            setTimeout(() => hintElement.classList.remove('show'), 3000);
+                        }
+                        hintIndex++;
+                        showNextHint();
+                    }, 15000 * hintIndex);
+                }
+            };
+            
+            showNextHint();
+        }
+    </script>
+</body>
+</html>

@@ -880,3 +880,64 @@ print(f"Sales range: £{retail_quarters_by_sales['Total'].min():,.0f} to £{reta
 print(f"Average quarterly sales: £{retail_quarters_by_sales['Total'].mean():,.0f}")
 
 print("\n✅ Done! Quarterly sales chart saved as quarterly_sales_chart.html")
+
+# Quarterly Sales Breakdown
+
+# The Big Picture
+# Overall trend: Sales are growing, but it's not a straight line up - there are ups and downs
+# Best quarter: Q4/2011 (probably holiday season boost)
+# Worst quarter: Q1/2010 (slow start to the year)
+# Key Patterns
+# Seasonal spikes: Q4 consistently hits higher numbers (holiday shopping)
+# Q1 struggles: First quarter of each year tends to be slower
+# Growth trajectory: 2011 generally outperformed 2010 (good sign!)
+# Business Implications
+# Holiday season is your money maker - Q4 sales are your bread and butter
+# Q1 needs attention - Maybe run some "new year" promotions to boost slow periods
+# 2011 improvements worked - Whatever you changed that year, keep doing it
+# Quick Wins
+# Double down on Q4 strategies - Whatever drives holiday sales, do more of it
+# Fix Q1 slump - Early year campaigns to get customers back
+# Replicate 2011 success - Figure out what made 2011 better and scale it
+# Bottom Line
+# Your business is growing, but there's room to smooth out the seasonal bumps. Q4 is your golden goose - protect and optimize it! 🚀
+
+
+# Monthly Sales
+
+# Monthly Sales Analysis
+
+retail_monthly = retail.copy()
+retail_monthly['InvoiceMonth'] = retail_monthly['InvoiceDate_DT'].dt.to_period('M')
+retail_monthly_by_sales = retail_monthly.groupby(['InvoiceMonth'], as_index=False)['Total'].agg('sum')
+fig = go.Figure(data=[
+    go.Bar(name='Monthly Sales', 
+           x=retail_monthly_by_sales['InvoiceMonth'].astype(str),
+           y=retail_monthly_by_sales['Total'],
+           marker_opacity=1,
+           marker={'color': retail_monthly_by_sales['Total'],
+                   'colorscale': 'Portland'}
+          )
+    ])
+
+fig.update_layout(barmode='group', showlegend=False)
+
+fig.update_layout(title="Monthly Sales",
+                  title_x = 0.45,
+                  xaxis_title="Months",
+                  yaxis_title="Total Amount, £",
+                  plot_bgcolor='white')
+
+# Save chart
+fig.write_html("monthly_sales_chart.html")
+
+# Show chart
+fig.show()
+
+# Print data summary
+print("\n📊 Monthly Sales Analysis Results:")
+print(f"Total months analyzed: {len(retail_monthly_by_sales)}")
+print(f"Sales range: £{retail_monthly_by_sales['Total'].min():,.0f} to £{retail_monthly_by_sales['Total'].max():,.0f}")
+print(f"Average monthly sales: £{retail_monthly_by_sales['Total'].mean():,.0f}")
+
+print("\n✅ Done! Monthly sales chart saved as monthly_sales_chart.html")
